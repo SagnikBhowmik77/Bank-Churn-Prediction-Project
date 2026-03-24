@@ -120,3 +120,6 @@ $RECYCLE.BIN/
 
 # Streamlit
 .streamlit/
+
+# Local trained model (too large for regular GitHub)
+models/random_forest_model.pkl

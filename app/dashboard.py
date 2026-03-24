@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import plotly.graph_objects as go
+from pathlib import Path
 
 # Set page config
 st.set_page_config(
@@ -11,7 +12,13 @@ st.set_page_config(
 )
 
 # Load model
-rf = joblib.load("models/random_forest_model.pkl")
+model_path = Path("models/random_forest_model.pkl")
+if not model_path.exists():
+    st.error("Model file not found: models/random_forest_model.pkl")
+    st.info("Add the model file to the models folder, then rerun the app.")
+    st.stop()
+
+rf = joblib.load(model_path)
 
 # Custom CSS for better design
 st.markdown("""
